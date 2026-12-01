@@ -210,7 +210,8 @@ a:hover { color: var(--accent); }
   align-self: end;
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(120px, 22vw, 420px);
+  --title-size: clamp(120px, 22vw, 420px);
+  font-size: var(--title-size);
   line-height: 0.88;
   letter-spacing: -0.07em;
   margin: 0;
@@ -223,12 +224,12 @@ a:hover { color: var(--accent); }
 }
 .intro__pron {
   display: block;
-  /* left margin tracks the N's side bearing at the title's size */
-  margin: 0 0 0.6em calc(0.05 * clamp(120px, 22vw, 420px));
+  /* starts over the "t" of Natur (~1.17em into the title), scaling with it */
+  margin: 0 0 0.25em calc(1.17 * var(--title-size));
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(20px, 2.2vw, 34px);
+  font-size: clamp(16px, 1.6vw, 26px);
   line-height: 1;
   letter-spacing: 0.01em;
   color: rgba(255, 255, 255, 0.85);
