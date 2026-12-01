@@ -18,6 +18,7 @@
   --sans:    'Space Grotesk', system-ui, sans-serif;
   --display: 'Space Grotesk', system-ui, sans-serif;
   --mono:    'JetBrains Mono', ui-monospace, monospace;
+  --serif:   'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   --ease: cubic-bezier(.65,.05,.36,1);
 }
@@ -219,6 +220,18 @@ a:hover { color: var(--accent); }
 .intro__title .line {
   display: block;
   overflow: hidden;
+}
+.intro__pron {
+  display: block;
+  /* left margin tracks the N's side bearing at the title's size */
+  margin: 0 0 0.6em calc(0.05 * clamp(120px, 22vw, 420px));
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 34px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.85);
 }
 .intro__title .accent {
   font-style: italic;
