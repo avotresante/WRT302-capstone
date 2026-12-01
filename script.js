@@ -38,7 +38,7 @@ const MEDIA = {
   },
   millpond: {
     audio: 'audio/T. Bayles Minuse Mill Pond Park Soundwalk.m4a',
-    images: ['millPondPark.JPG', 'millPondPark-1.JPG', 'millPondPark-2.JPG', 'millPondPark-3.JPG', 'millPondPark-4.JPG', 'millPondPark-5.JPG', 'millPondPark-6.JPG', 'millPondPark-7.JPG', 'millPondPark-8.JPG']
+    images: ['millPondPark.JPG', 'millPondPark-1.JPG', 'millPondPark-2.JPG', 'millPondPark-3.JPG', 'millPondPark-4.JPG', 'millPondPark-5.JPG', 'millPondPark-6.JPG', 'millPondPark-7.JPG', 'millPondPark-8.JPG', 'millPondPark-9.jpg']
   },
   rothpond: {
     audio: 'audio/Roth pond.m4a',
