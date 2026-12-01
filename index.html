@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NATUR — A Field Map of Stony Brook</title>
+  <meta name="description" content="A personal field map of landscape, wildlife, and ecology around Stony Brook University by Ethan Kim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== FIXED CHROME ===================== -->
+  <header class="topbar">
+    <div class="topbar__brand">NATUR</div>
+    <nav class="topbar__nav">
+      <a href="#intro" data-target="intro">01 / Intro</a>
+      <a href="#map" data-target="map">02 / Map</a>
+      <a href="#refs" data-target="refs">03 / References</a>
+    </nav>
+    <div class="topbar__meta">Notice. Attune. Trace. Understand. Reciprocate.</div>
+  </header>
+
+  <!-- ===================== SCROLL ROOT ===================== -->
+  <main class="scroll">
+
+    <!-- ===================== SECTION 01 — INTRO ===================== -->
+    <section class="section section--intro snap" id="intro">
+      <div class="intro__grid">
+        <h1 class="intro__title">
+          <span class="line">N<span class="accent">a</span>t<span class="accent">u</span>r</span>
+        </h1>
+
+        <div class="intro__eyebrow">
+          <span class="dot"></span>
+          <span>A field map · 2026</span>
+        </div>
+
+        <p class="intro__body">
+          <strong>NATUR</strong> is a personal project developed by
+          <em>Ethan Kim</em>, a senior majoring in Biochemistry at Stony Brook
+          University, designed to showcase the landscape, wildlife, and ecology
+          local to Stony Brook. In a place that can often feel familiar and
+          mundane to students, this map serves as a guideline to better grasp
+          the allure of the natural world so close to us — filling in the
+          colors of its importance and the need for its preservation.
+        </p>
+      </div>
+
+      <!-- Ambient background strokes -->
+      <svg class="intro__bg" viewBox="0 0 1200 800" aria-hidden="true" preserveAspectRatio="none">
+        <g fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.35">
+          <path d="M0,620 C200,560 400,680 600,600 S1000,520 1200,580" />
+          <path d="M0,660 C200,600 400,720 600,640 S1000,560 1200,620" />
+          <path d="M0,700 C200,640 400,760 600,680 S1000,600 1200,660" />
+          <path d="M0,740 C200,680 400,800 600,720 S1000,640 1200,700" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ===================== SECTION 02 — MAP + LIST ===================== -->
+    <section class="section section--map snap" id="map">
+      <div class="map">
+        <div class="map__header">
+          <span class="chip">02 — Field Map</span>
+          <h2>Eight places<br/>around Stony Brook:</h2>
+        </div>
+
+        <div class="map__canvas">
+          <div id="leafletMap" class="leafletmap" aria-label="Interactive map of Stony Brook locations"></div>
+          <div class="map__corner map__corner--tl">Stony Brook · NY</div>
+          <div class="map__corner map__corner--br">N 40.914° · W 73.123°</div>
+
+          <!-- Inspector: shown when a marker is clicked. Photos fill the canvas; map shrinks to mini-inset. -->
+          <div class="inspector" id="inspector" aria-hidden="true">
+            <div class="inspector__stage">
+              <img class="inspector__img" alt="">
+              <button class="inspector__nav inspector__nav--prev" aria-label="Previous">‹</button>
+              <button class="inspector__nav inspector__nav--next" aria-label="Next">›</button>
+              <div class="inspector__counter"></div>
+            </div>
+            <header class="inspector__bar">
+              <div class="inspector__meta">
+                <span class="inspector__num"></span>
+                <span class="inspector__title"></span>
+              </div>
+              <div class="inspector__actions">
+                <button class="inspector__audio" data-audio="">▶ Soundwalk</button>
+                <button class="inspector__more">Field note →</button>
+                <button class="inspector__close" aria-label="Close inspector">✕</button>
+              </div>
+            </header>
+          </div>
+        </div>
+      </div>
+
+      <aside class="places" id="placesList" aria-label="List of places">
+        <div class="places__head">
+          <span class="chip chip--ghost">Index</span>
+          <h3>Places</h3>
+        </div>
+        <ol class="places__list" id="placesOl">
+          <!-- injected -->
+        </ol>
+      </aside>
+    </section>
+
+    <!-- ===================== SECTION 03 — REFERENCES ===================== -->
+    <section class="section section--refs snap" id="refs">
+      <div class="refs">
+        <span class="chip">03 — References</span>
+        <h2>Sources &<br/>further reading.</h2>
+        <div class="refs__grid" id="refsGrid">
+          <!-- injected -->
+        </div>
+        <footer class="footer">
+          <div>NATUR · Ethan Kim · Stony Brook University</div>
+          <div>© 2026 · A field map project</div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== DETAIL PANEL ===================== -->
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="true">
+    <div class="panel__backdrop" data-close></div>
+    <article class="panel__card">
+      <header class="panel__header">
+        <div class="panel__num" id="panelNum">01</div>
+        <button class="panel__close" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <h3 class="panel__title" id="panelTitle"></h3>
+
+      <section class="panel__block">
+        <div class="panel__label">Ambient Elements</div>
+        <p id="panelAmbient"></p>
+      </section>
+
+      <section class="panel__block">
+        <div class="panel__label">Context / History</div>
+        <p id="panelContext"></p>
+      </section>
+
+      <section class="panel__block">
+        <div class="panel__label">Course Themes</div>
+        <ul class="panel__themes" id="panelThemes"></ul>
+      </section>
+
+      <footer class="panel__footer">
+        <button class="panel__nav" id="panelPrev">← Previous</button>
+        <button class="panel__nav" id="panelNext">Next →</button>
+      </footer>
+    </article>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
