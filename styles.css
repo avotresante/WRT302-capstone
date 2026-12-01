@@ -372,8 +372,8 @@ a:hover { color: var(--accent); }
   border: 1px solid var(--rule);
   pointer-events: none;
 }
-.map__corner--tl { top: 12px; left: 12px; }
-.map__corner--br { bottom: 12px; right: 12px; }
+.map__corner--tr { top: 12px; right: 12px; }
+.map__corner--bl { bottom: 12px; left: 12px; }
 
 /* ---- Custom markers ---- */
 .marker {
