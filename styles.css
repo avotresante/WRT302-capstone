@@ -310,6 +310,10 @@ a:hover { color: var(--accent); }
   transition: inset .45s var(--ease), width .45s var(--ease), height .45s var(--ease);
 }
 /* When inspecting, shrink the map to a small inset in the bottom-left corner. */
+/* While the field note is open, lift the photo viewer above the panel's blurred
+   backdrop (z-index 200) so the photo stays sharp. Only applied by JS when the
+   viewer doesn't overlap the panel card. */
+.map__canvas.is-above-panel { z-index: 210; }
 /* While a place is open, keep the photo viewer within one screen (below the top bar) */
 .map__canvas.is-inspecting {
   max-height: calc(100vh - 100px);

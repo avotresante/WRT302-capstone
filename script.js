@@ -371,6 +371,7 @@ function openInspector(id) {
   inspector.setAttribute('aria-hidden', 'false');
   mapCanvasEl.classList.add('is-inspecting');
   scrollInspectorIntoView();
+  syncCanvasAbovePanel();
 
   setActive(id, 'marker');
   // No autoplay: stop any previous place's soundwalk; the user presses ▶ to listen.
@@ -386,6 +387,7 @@ function closeInspector() {
   inspector.classList.remove('is-open');
   inspector.setAttribute('aria-hidden', 'true');
   mapCanvasEl.classList.remove('is-inspecting');
+  syncCanvasAbovePanel();
   inspectorState.openId = null;
   stopAudio();
   setActive(null, 'marker');
@@ -473,6 +475,17 @@ const panelNext   = document.getElementById('panelNext');
 
 let currentIndex = 0;
 
+// Keep the photo viewer sharp beside the field note: lift it above the blurred
+// backdrop, but only when it sits fully left of the panel card (no overlap).
+function syncCanvasAbovePanel() {
+  const panelOpen = panel.classList.contains('is-open');
+  const inspecting = mapCanvasEl.classList.contains('is-inspecting');
+  const cardLeft = window.innerWidth - panel.querySelector('.panel__card').offsetWidth;
+  const fitsBeside = mapCanvasEl.getBoundingClientRect().right <= cardLeft;
+  mapCanvasEl.classList.toggle('is-above-panel', panelOpen && inspecting && fitsBeside);
+}
+window.addEventListener('resize', syncCanvasAbovePanel);
+
 function openPanel(id) {
   const idx = PLACES.findIndex(p => p.id === id);
   if (idx === -1) return;
@@ -480,11 +493,13 @@ function openPanel(id) {
   renderPanel();
   panel.classList.add('is-open');
   panel.setAttribute('aria-hidden', 'false');
+  syncCanvasAbovePanel();
 }
 
 function closePanel() {
   panel.classList.remove('is-open');
   panel.setAttribute('aria-hidden', 'true');
+  syncCanvasAbovePanel();
 }
 
 function renderPanel() {
