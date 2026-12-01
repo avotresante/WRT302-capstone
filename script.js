@@ -536,3 +536,14 @@ const obs = new IntersectionObserver((entries) => {
 }, { root: scroller, threshold: [0.55, 0.8] });
 
 sections.forEach(s => obs.observe(s));
+
+// Transparent topbar with white text while it sits over the intro photo
+const topbar = document.querySelector('.topbar');
+const introSection = document.getElementById('intro');
+function syncTopbarOverIntro() {
+  const overIntro = introSection.getBoundingClientRect().bottom > topbar.offsetHeight;
+  topbar.classList.toggle('topbar--over-intro', overIntro);
+}
+scroller.addEventListener('scroll', syncTopbarOverIntro, { passive: true });
+window.addEventListener('resize', syncTopbarOverIntro);
+syncTopbarOverIntro();

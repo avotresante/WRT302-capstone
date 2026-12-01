@@ -72,6 +72,19 @@ a:hover { color: var(--accent); }
   animation: fadeInUp .7s var(--ease) .2s forwards;
   pointer-events: none;
 }
+.topbar {
+  transition: background-color .3s var(--ease), border-color .3s var(--ease),
+              color .3s var(--ease), backdrop-filter .3s var(--ease);
+}
+/* Over the intro photo: no strip, white text */
+.topbar.topbar--over-intro {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
 .topbar > * { pointer-events: auto; }
 .topbar__brand {
   font-family: var(--display);
