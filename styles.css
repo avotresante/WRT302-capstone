@@ -224,8 +224,10 @@ a:hover { color: var(--accent); }
 }
 .intro__pron {
   display: block;
-  /* starts over the "t" of Natur (~1.17em into the title), scaling with it */
-  margin: 0 0 0.25em calc(1.17 * var(--title-size));
+  /* centered over the "tur" of Natur (spans ~1.14em–2.43em of the title) */
+  margin: 0 0 0.25em calc(1.14 * var(--title-size));
+  width: calc(1.29 * var(--title-size));
+  text-align: center;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
