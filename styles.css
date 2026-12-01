@@ -299,6 +299,7 @@ a:hover { color: var(--accent); }
 .map__canvas {
   flex: 1;
   position: relative;
+  isolation: isolate;   /* keep Leaflet's high z-index layers under the fixed top bar */
   border: 1px solid var(--rule);
   overflow: hidden;
   background: var(--bg-soft);
