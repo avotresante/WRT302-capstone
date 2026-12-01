@@ -46,7 +46,7 @@ const MEDIA = {
   },
   pollinator: {
     audio: null,
-    images: []
+    images: ['pollinator-1.webp']
   }
 };
 
