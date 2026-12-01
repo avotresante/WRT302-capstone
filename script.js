@@ -45,8 +45,8 @@ const MEDIA = {
     images: ['rothPond-1.JPG', 'rothPond-2.JPG', 'rothPond-4.jpg', 'rothPond-5.jpg', 'rothPond-6.jpg']
   },
   pollinator: {
-    audio: null,
-    images: ['pollinator-1.webp']
+    audio: 'audio/Soundwalk pollinator garden.m4a',
+    images: ['pollinator-1.webp', 'pollinator-2.jpg', 'pollinator-3.jpg']
   }
 };
 
@@ -170,7 +170,7 @@ const PLACES = [
     title: 'Pollinator Garden',
     coords: [40.9157, -73.1237],
     tag: 'Garden · Pollinators',
-    ambient: 'Bees humming between blossoms, distant student chatter from the SAC, fluttering leaves.',
+    ambient: 'Distant engine hum from food trucks, students walking to class, light buzzing',
     context: `The Pollinator Garden was established to celebrate President Goldsmith's inauguration in 2026, with the broader purpose of facilitating growth and change for Stony Brook’s future. The garden was initially a raised garden bed in front of the Student Activities Center that didn't see much use. It was then filled with native, locally sourced plants from the Stony Brook area. Because these plants bloom at different times, local pollinators like bees and butterflies are able to feed throughout the season. Interestingly, the pollinator garden also supports the university's Bee Campus USA certification. The garden contributes to our campus by giving students hands-on learning opportunities, a spot for research and teaching for faculty, and a garden for visitors to admire. Establishing this garden helps to maintain healthy pollinator populations, which are key to keeping local ecosystems strong.`,
     themes: [
       `<em>Aldo Leopold, "The Land Ethic"</em>: Giving an unused space back to pollinators makes people "plain members and citizens" of the land, not its conquerors.`
