@@ -226,17 +226,24 @@ audioEl.addEventListener('error', () => {
   syncAudioButton();
 });
 
+let loadedAudio = null;   // the soundwalk currently loaded into audioEl
+
 function stopAudio() {
   audioEl.pause();
   audioEl.removeAttribute('src');
   audioEl.load();
+  loadedAudio = null;
 }
 
 function playAudio(src) {
   if (!src) return;
   console.log('[audio] playAudio() requested:', src);
-  // Let the browser handle URL encoding; double-encoding breaks lookup.
-  audioEl.src = src;
+  // Same soundwalk already loaded → resume where it was paused.
+  if (loadedAudio !== src) {
+    // Let the browser handle URL encoding; double-encoding breaks lookup.
+    audioEl.src = src;
+    loadedAudio = src;
+  }
   const p = audioEl.play();
   if (p && typeof p.catch === 'function') {
     p.then(() => console.log('[audio] play() promise resolved'))
@@ -351,7 +358,8 @@ function openInspector(id) {
   mapCanvasEl.classList.add('is-inspecting');
 
   setActive(id, 'marker');
-  if (media.audio) playAudio(media.audio);
+  // No autoplay: stop any previous place's soundwalk; the user presses ▶ to listen.
+  stopAudio();
 
   setTimeout(() => {
     map.invalidateSize({ pan: false });

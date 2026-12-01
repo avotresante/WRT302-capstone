@@ -721,7 +721,7 @@ a:hover { color: var(--accent); }
 
 .panel__backdrop {
   position: absolute; inset: 0;
-  background: rgba(44,22,157,0.35);
+  background: rgba(200,200,200,0.45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   cursor: pointer;
