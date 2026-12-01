@@ -327,6 +327,20 @@ function renderInspector() {
   inspectorNext.style.display = count > 1 ? '' : 'none';
 }
 
+// Scroll the page so the inspector (photo) sits fully in view just below the top bar.
+function scrollInspectorIntoView() {
+  const scrollEl = document.querySelector('.scroll');
+  const barH = document.querySelector('.topbar').offsetHeight;
+  const top = scrollEl.scrollTop + mapCanvasEl.getBoundingClientRect().top - barH - 16;
+  scrollEl.scrollTo({ top, behavior: 'smooth' });
+}
+
+// Scroll back to the top of the map section.
+function scrollToMapSection() {
+  const scrollEl = document.querySelector('.scroll');
+  scrollEl.scrollTo({ top: document.getElementById('map').offsetTop, behavior: 'smooth' });
+}
+
 function openInspector(id) {
   const p = PLACES.find(x => x.id === id);
   if (!p) return;
@@ -356,6 +370,7 @@ function openInspector(id) {
   inspector.classList.add('is-open');
   inspector.setAttribute('aria-hidden', 'false');
   mapCanvasEl.classList.add('is-inspecting');
+  scrollInspectorIntoView();
 
   setActive(id, 'marker');
   // No autoplay: stop any previous place's soundwalk; the user presses ▶ to listen.
@@ -374,6 +389,7 @@ function closeInspector() {
   inspectorState.openId = null;
   stopAudio();
   setActive(null, 'marker');
+  scrollToMapSection();
   setTimeout(() => {
     map.invalidateSize({ pan: false });
     map.fitBounds(group.getBounds().pad(0.2));

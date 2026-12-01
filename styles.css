@@ -309,6 +309,10 @@ a:hover { color: var(--accent); }
   transition: inset .45s var(--ease), width .45s var(--ease), height .45s var(--ease);
 }
 /* When inspecting, shrink the map to a small inset in the bottom-left corner. */
+/* While a place is open, keep the photo viewer within one screen (below the top bar) */
+.map__canvas.is-inspecting {
+  max-height: calc(100vh - 100px);
+}
 .map__canvas.is-inspecting .leafletmap {
   inset: auto auto 16px 16px;
   width: 200px;
