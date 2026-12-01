@@ -18,7 +18,6 @@
   --sans:    'Space Grotesk', system-ui, sans-serif;
   --display: 'Space Grotesk', system-ui, sans-serif;
   --mono:    'JetBrains Mono', ui-monospace, monospace;
-  --serif:   'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   --ease: cubic-bezier(.65,.05,.36,1);
 }
@@ -221,20 +220,6 @@ a:hover { color: var(--accent); }
 .intro__title .line {
   display: block;
   overflow: hidden;
-}
-.intro__pron {
-  display: block;
-  /* centered over the "tur" of Natur (spans ~1.14em–2.43em of the title) */
-  margin: 0 0 0.25em calc(1.14 * var(--title-size));
-  width: calc(1.29 * var(--title-size));
-  text-align: center;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(16px, 1.6vw, 26px);
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.85);
 }
 .intro__title .accent {
   font-style: italic;
