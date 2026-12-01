@@ -18,7 +18,7 @@ const TILE_ATTR = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>';
 const MEDIA = {
   schiff: {
     audio: 'audio/Schiff Preserve.m4a',
-    images: ['schiff-1.JPG', 'schiff-2.JPG', 'schiff-3.JPG', 'schiff-4.JPG']
+    images: ['schiff-1.JPG', 'schiff-2.JPG', 'schiff-3.JPG', 'schiff-4.JPG', 'schiff-5.jpg']
   },
   village: {
     audio: 'audio/Soundwalk Stony Brook Village.m4a',
