@@ -213,7 +213,7 @@ function syncAudioButton() {
   if (!btn || !btn.dataset.audio) return;
   const playing = !audioEl.paused && audioEl.src && !audioEl.ended;
   btn.classList.toggle('is-playing', !!playing);
-  btn.textContent = playing ? '■ Soundwalk' : '▶ Soundwalk';
+  btn.textContent = playing ? '■ Soundwalk' : '▶︎ Soundwalk';
 }
 
 audioEl.addEventListener('play',  () => { console.log('[audio] play fired'); syncAudioButton(); });
@@ -357,7 +357,7 @@ function openInspector(id) {
   if (media.audio) {
     inspectorAud.dataset.audio = media.audio;
     inspectorAud.classList.remove('inspector__audio--empty');
-    inspectorAud.textContent = '▶ Soundwalk';
+    inspectorAud.textContent = '▶︎ Soundwalk';
     inspectorAud.disabled = false;
   } else {
     inspectorAud.dataset.audio = '';
